@@ -1,3 +1,5 @@
+[![Bayesian project tests](https://github.com/rabia807/bayesian-simulation-inference/actions/workflows/bayesian-tests.yml/badge.svg?branch=main)](https://github.com/rabia807/bayesian-simulation-inference/actions/workflows/bayesian-tests.yml)
+
 # Bayesian Simulation-Based Inference with Neural Networks
 
 A runnable educational project demonstrating amortized simulation-based inference (SBI). A simulator generates datasets from a prior distribution, then a neural network learns an approximation to the posterior distribution of unknown parameters in a Gaussian data-generating process.
@@ -61,6 +63,17 @@ The run writes:
 The committed example metrics record a run with 12,000 training simulations, 80 observations per simulated dataset, 35 epochs, and a fixed seed. For one test dataset with known parameters `mu = 1.25` and `sigma = 0.65`, the saved posterior means are approximately `mu = 1.255` and `sigma = 0.731`.
 
 This is one illustrative test case, not evidence of calibration or reliable performance across all possible datasets. Broader evaluation should use repeated simulations, posterior coverage checks, calibration diagnostics, and comparison with a suitable baseline.
+
+## Run tests
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+The test suite checks prior sampling bounds and reproducibility, simulation output shapes, summary-feature output, posterior-network output dimensions, and differentiability of the Gaussian negative log-likelihood. GitHub Actions runs these tests on relevant pushes and pull requests.
 
 ## Data and reproducibility
 
