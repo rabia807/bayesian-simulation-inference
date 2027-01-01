@@ -23,11 +23,12 @@ The network receives summary features (sample mean, log sample standard deviatio
 - Prior specification and synthetic data generation
 - Feature construction from simulated observations
 - Neural-network training for posterior approximation
-- Posterior estimation and generated diagnostic outputs
+- Posterior estimation and diagnostic visualizations
+- Recording run metrics and training history for inspection
 
 ## Technology
 
-Python, NumPy, PyTorch, and Matplotlib. The exact dependencies are listed in `requirements.txt`.
+Python, NumPy, PyTorch, and Matplotlib. Exact dependencies are listed in `requirements.txt`.
 
 ## Run locally
 
@@ -49,16 +50,31 @@ pip install -r requirements.txt
 python main.py
 ```
 
-The run writes the following outputs:
+The run writes:
 
 - `results/training_loss.png`
 - `results/posterior_estimate.png`
 - `results/metrics.json`
 
+## Example run
+
+The committed example metrics record a run with 12,000 training simulations, 80 observations per simulated dataset, 35 epochs, and a fixed seed. For one test dataset with known parameters `mu = 1.25` and `sigma = 0.65`, the saved posterior means are approximately `mu = 1.255` and `sigma = 0.731`.
+
+This is one illustrative test case, not evidence of calibration or reliable performance across all possible datasets. Broader evaluation should use repeated simulations, posterior coverage checks, calibration diagnostics, and comparison with a suitable baseline.
+
+## Data and reproducibility
+
+The `data/` directory contains inspectable synthetic CSV examples and archived simulation exports. See [data/README.md](data/README.md) and [data/full/README.md](data/full/README.md) for file descriptions and provenance.
+
+The training pipeline in `main.py` generates its training simulations in memory using a fixed seed; it does not load the archived CSV files. This keeps the training run reproducible from the simulator code while allowing the committed CSVs to be inspected independently.
+
 ## Project structure
 
 ```text
 bayesian-simulation-inference/
+├── data/
+│   ├── simulated_dataset_sample.csv
+│   └── full/
 ├── src/
 │   ├── simulation.py
 │   ├── features.py
@@ -73,7 +89,7 @@ bayesian-simulation-inference/
 
 ## Important limitations
 
-This is a compact educational example, not a general-purpose posterior sampler. The diagonal Gaussian approximation can fail to represent posterior skewness or dependence between parameters. Its results should be assessed with diagnostics and comparison to a suitable baseline before applying the approach to a substantive scientific problem.
+This is a compact educational example, not a general-purpose posterior sampler. The diagonal Gaussian approximation can fail to represent posterior skewness or dependence between parameters. Results should be assessed with diagnostics and comparison to a suitable baseline before applying the approach to a substantive scientific problem.
 
 ## Suggested extensions
 
@@ -82,10 +98,6 @@ This is a compact educational example, not a general-purpose posterior sampler. 
 3. Explore sensitivity to prior ranges and simulation budget.
 4. Investigate richer posterior families that can represent parameter dependence.
 5. Replace the Gaussian simulator with a more complex stochastic model.
-
-## Reproducibility
-
-The example uses fixed random seeds. CPU execution is supported, and CUDA is used automatically when available.
 
 ## Author
 
