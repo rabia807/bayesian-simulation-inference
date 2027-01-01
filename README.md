@@ -1,62 +1,94 @@
 # Bayesian Simulation-Based Inference with Neural Networks
 
-A small, runnable project demonstrating **amortized simulation-based inference (SBI)**. It uses a simulator to generate datasets from a prior, then trains a neural network to approximate the posterior over the unknown parameters of a Gaussian data-generating process.
+A runnable educational project demonstrating amortized simulation-based inference (SBI). A simulator generates datasets from a prior distribution, then a neural network learns an approximation to the posterior distribution of unknown parameters in a Gaussian data-generating process.
 
-## Model
+## Statistical model
 
-For observations \(x_1,\ldots,x_n\):
+For observations:
 
-\[
-x_i \sim \mathcal{N}(\mu,\sigma^2)
-\]
+```math
+x_i \sim \mathcal{N}(\mu, \sigma^2)
+```
 
-The prior is \(\mu \sim U(-3,3)\) and \(\log \sigma \sim U(\log 0.2,\log 2)\). The network receives summary statistics (sample mean, log sample standard deviation, and standardized quantiles) and predicts a diagonal Gaussian approximation to the posterior over \((\mu,\log\sigma)\).
+The prior is:
 
-This is a compact educational SBI example, not a general-purpose posterior sampler. The diagonal Gaussian approximation may miss posterior skewness or dependence.
+- `mu ~ Uniform(-3, 3)`
+- `log(sigma) ~ Uniform(log(0.2), log(2))`
 
-## Quick start
+The network receives summary features (sample mean, log sample standard deviation, and standardized quantiles) and predicts a diagonal Gaussian approximation to the posterior over `(mu, log(sigma))`.
+
+## What this project demonstrates
+
+- Simulation from a specified generative model
+- Prior specification and synthetic data generation
+- Feature construction from simulated observations
+- Neural-network training for posterior approximation
+- Posterior estimation and generated diagnostic outputs
+
+## Technology
+
+Python, NumPy, PyTorch, and Matplotlib. The exact dependencies are listed in `requirements.txt`.
+
+## Run locally
 
 ```bash
+git clone https://github.com/rabia807/bayesian-simulation-inference.git
+cd bayesian-simulation-inference
 python -m venv .venv
-# macOS/Linux:
-source .venv/bin/activate
-# Windows:
-# .venv\\Scripts\\activate
+```
 
+Activate the environment:
+
+- Windows: `.venv\\Scripts\\activate`
+- macOS/Linux: `source .venv/bin/activate`
+
+Install dependencies and run:
+
+```bash
 pip install -r requirements.txt
 python main.py
 ```
 
-The run trains the network and writes:
+The run writes the following outputs:
+
 - `results/training_loss.png`
 - `results/posterior_estimate.png`
 - `results/metrics.json`
 
-## Project layout
+## Project structure
 
 ```text
 bayesian-simulation-inference/
 ├── src/
-│   ├── __init__.py
 │   ├── simulation.py
 │   ├── features.py
 │   ├── model.py
 │   ├── train.py
 │   └── inference.py
-├── results/                 # generated outputs
+├── results/
 ├── main.py
 ├── requirements.txt
-└── .gitignore
+└── README.md
 ```
 
-## What to experiment with
+## Important limitations
 
-1. Increase `N_SIMULATIONS` in `main.py`.
-2. Change the prior ranges in `src/simulation.py`.
-3. Increase the number of observations per simulated dataset.
-4. Compare the neural approximation with a grid-based posterior for a single dataset.
+This is a compact educational example, not a general-purpose posterior sampler. The diagonal Gaussian approximation can fail to represent posterior skewness or dependence between parameters. Its results should be assessed with diagnostics and comparison to a suitable baseline before applying the approach to a substantive scientific problem.
+
+## Suggested extensions
+
+1. Compare the neural approximation with a grid-based posterior for a single dataset.
+2. Evaluate posterior coverage and calibration across repeated simulations.
+3. Explore sensitivity to prior ranges and simulation budget.
+4. Investigate richer posterior families that can represent parameter dependence.
 5. Replace the Gaussian simulator with a more complex stochastic model.
 
 ## Reproducibility
 
-The example uses fixed random seeds. CPU execution is supported; CUDA is used automatically when available.
+The example uses fixed random seeds. CPU execution is supported, and CUDA is used automatically when available.
+
+## Author
+
+Rabia Bashir — M.Phil. Statistics | Bayesian Modelling & Statistical Computing
+
+[GitHub profile](https://github.com/rabia807)
